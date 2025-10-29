@@ -12,15 +12,16 @@
     <h1>Liste des produits</h1>
     <a href="/product/new" class="btn btn-primary mb-3">Ajouter un produit</a>
     <form th:action="@{/}" method="get" class="row g-2 mb-4">
+
         <!-- Champ de recherche -->
-        <div class="col-md-6">
+        <div class="col-md-3">
             <input type="text" name="keyword" class="form-control"
                    placeholder="Marque ou modèle..."
                    th:value="${keyword}">
         </div>
 
-        <!-- Liste déroulante des types -->
-        <div class="col-md-4">
+        <!-- Liste des types -->
+        <div class="col-md-3">
             <select name="productType" class="form-select">
                 <option value="">Tous les types</option>
                 <option th:each="type : ${types}"
@@ -31,11 +32,29 @@
             </select>
         </div>
 
-        <!-- Bouton de filtrage -->
+        <!-- Prix minimum -->
+        <div class="col-md-2">
+            <input type="number" name="minPrice" class="form-control"
+                   placeholder="Prix min"
+                   step="0.01"
+                   th:value="${minPrice}">
+        </div>
+
+        <!-- Prix maximum -->
+        <div class="col-md-2">
+            <input type="number" name="maxPrice" class="form-control"
+                   placeholder="Prix max"
+                   step="0.01"
+                   th:value="${maxPrice}">
+        </div>
+
+        <!-- Bouton -->
         <div class="col-md-2">
             <button type="submit" class="btn btn-primary w-100">Filtrer</button>
         </div>
+
     </form>
+
 
     <table class="table table-striped">
         <thead>
@@ -67,22 +86,30 @@
         <ul class="pagination justify-content-center">
             <!-- Bouton Précédent -->
             <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
-                <a class="page-link" th:href="@{/(page=${currentPage - 1})}">Précédent</a>
+                <a class="page-link" th:href="@{/(page=${currentPage - 1},keyword=${keyword},productType=${productType},minPrice=${minPrice},maxPrice=${maxPrice})}">
+                    Précédent</a>
             </li>
 
             <!-- Numéros de pages -->
             <li class="page-item"
                 th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
                 th:classappend="${i == currentPage} ? 'active'">
-                <a class="page-link" th:href="@{/(page=${i})}" th:text="${i + 1}"></a>
+                <a class="page-link" th:href="@{/(page=${i},keyword=${keyword},productType=${productType},minPrice=${minPrice},maxPrice=${maxPrice})}" th:text="${i + 1}"></a>
             </li>
 
             <!-- Bouton Suivant -->
             <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
-                <a class="page-link" th:href="@{/(page=${currentPage + 1})}">Suivant</a>
+                <a class="page-link" th:href="@{/(page=${currentPage + 1},keyword=${keyword},productType=${productType},minPrice=${minPrice},maxPrice=${maxPrice})}">Suivant</a>
             </li>
         </ul>
     </nav>
+    <div sec:authorize="hasRole('ADMIN')" class="mb-3">
+        <a th:href="@{/export/pdf(keyword=${keyword}, productType=${selectedType})}"
+           class="btn btn-danger btn-sm">
+            <i class="bi bi-file-earmark-pdf"></i> Exporter PDF
+        </a>
+    </div>
+
 
 </main>
 
