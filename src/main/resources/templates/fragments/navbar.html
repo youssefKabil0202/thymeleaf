@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <img th:src="@{/img/logo.png}" alt="logo" width="40" height="40" class="ma-2 rounded">
+            <span class="fw-bold">POS System</span>
+        </a>
+
+        <!-- Navigation buttons -->
+        <div class="navbar-nav">
+            <a class="nav-link" href="/">Accueil</a>
+            <a class="nav-link" href="/product/new">Ajouter un produit</a>
+        </div>
+
+        <!-- Logout button -->
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="/logout">Déconnexion</a>
+        </div>
+    </div>
+</nav>

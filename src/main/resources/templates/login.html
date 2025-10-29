@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5">
+    <h2>Login</h2>
+    <div th:if="${param.logout}" class="alert alert-info">Vous avez été déconnecté.</div>
+    <div th:if="${param.registered}" class="alert alert-success">Inscription réussie ! Veuillez vous connecter.</div>
+
+    <form th:action="@{/login}" method="post">
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Login</button>
+        <a href="/register" class="btn btn-link">S'inscrire</a>
+    </form>
+</div>
+</body>
+</html>

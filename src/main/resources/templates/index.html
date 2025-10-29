@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+
+<head>
+    <title>Accueil</title>
+</head>
+
+<body>
+<main layout:fragment="content">
+    <h1>Liste des produits</h1>
+    <a href="/product/new" class="btn btn-primary mb-3">Ajouter un produit</a>
+    <form th:action="@{/}" method="get" class="row g-2 mb-4">
+        <!-- Champ de recherche -->
+        <div class="col-md-6">
+            <input type="text" name="keyword" class="form-control"
+                   placeholder="Marque ou modèle..."
+                   th:value="${keyword}">
+        </div>
+
+        <!-- Liste déroulante des types -->
+        <div class="col-md-4">
+            <select name="productType" class="form-select">
+                <option value="">Tous les types</option>
+                <option th:each="type : ${types}"
+                        th:value="${type}"
+                        th:text="${type}"
+                        th:selected="${type == selectedType}">
+                </option>
+            </select>
+        </div>
+
+        <!-- Bouton de filtrage -->
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Filtrer</button>
+        </div>
+    </form>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Marque</th>
+            <th>Modèle</th>
+            <th>Prix</th>
+            <th>Année</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="product : ${products}">
+            <td th:text="${product.id}"></td>
+            <td th:text="${product.productType}"></td>
+            <td th:text="${product.brand}"></td>
+            <td th:text="${product.model}"></td>
+            <td th:text="${product.price}"></td>
+            <td th:text="${product.year}"></td>
+            <td>
+                <a th:href="@{/product/edit/{id}(id=${product.id})}" class="btn btn-sm btn-primary">Modifier</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <nav th:if="${totalPages > 1}" aria-label="Pagination" >
+        <ul class="pagination justify-content-center">
+            <!-- Bouton Précédent -->
+            <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                <a class="page-link" th:href="@{/(page=${currentPage - 1})}">Précédent</a>
+            </li>
+
+            <!-- Numéros de pages -->
+            <li class="page-item"
+                th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                th:classappend="${i == currentPage} ? 'active'">
+                <a class="page-link" th:href="@{/(page=${i})}" th:text="${i + 1}"></a>
+            </li>
+
+            <!-- Bouton Suivant -->
+            <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
+                <a class="page-link" th:href="@{/(page=${currentPage + 1})}">Suivant</a>
+            </li>
+        </ul>
+    </nav>
+
+</main>
+
+
+</body>
+</html>
